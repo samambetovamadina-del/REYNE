@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись и контакты — REYNE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">REYNE</a>
+    <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="services.html">Услуги</a>
+        <a href="contacts.html">Контакты</a>
+    </nav>
+    <a href="#booking" class="header-button">Записаться</a>
+</header>
+
+<main>
+    <section class="page-hero">
+        <p class="eyebrow">WE ARE WAITING FOR YOU</p>
+        <h1>Твой момент <em>красоты</em></h1>
+        <p>Оставь заявку, и мы поможем выбрать удобное время.</p>
+    </section>
+
+    <section class="contact-layout section-padding">
+        <div class="contact-info">
+            <p class="eyebrow">CONTACTS</p>
+            <h2>Будем рады<br><em>тебя видеть</em></h2>
+            <p>Загляни к нам за красотой, вдохновением и временем для себя.</p>
+
+            <div class="contact-item">
+                <span>АДРЕС</span>
+                <p>Укажи адрес салона</p>
+            </div>
+
+            <div class="contact-item">
+                <span>ГРАФИК РАБОТЫ</span>
+                <p>Ежедневно: 10:00–20:00</p>
+            </div>
+
+            <div class="contact-item">
+                <span>ТЕЛЕФОН</span>
+                <p>Укажи номер телефона</p>
+            </div>
+
+            <div class="contact-item">
+                <span>СОЦИАЛЬНЫЕ СЕТИ</span>
+                <p>Instagram: @reyne.beauty</p>
+            </div>
+        </div>
+
+        <div class="booking-form-wrap" id="booking">
+            <p class="eyebrow">BOOK AN APPOINTMENT</p>
+            <h2>Запись в REYNE</h2>
+
+            <form id="bookingForm">
+                <label for="name">Твоё имя</label>
+                <input type="text" id="name" name="name"
+                       placeholder="Как к тебе обращаться?" required>
+
+                <label for="phone">Номер телефона</label>
+                <input type="tel" id="phone" name="phone"
+                       placeholder="+7 (___) ___-__-__" required>
+
+                <label for="service">Выбери услугу</label>
+                <select id="service" name="service" required>
+                    <option value="">Выбрать услугу</option>
+                    <option>Маникюр и педикюр</option>
+                    <option>Волосы и укладки</option>
+                    <option>Уход за лицом</option>
+                    <option>Брови и макияж</option>
+                </select>
+
+                <label for="date">Желаемая дата</label>
+                <input type="date" id="date" name="date" required>
+
+                <label for="message">Пожелания</label>
+                <textarea id="message" name="message"
+                          placeholder="Напиши, если есть пожелания"></textarea>
+
+                <button type="submit" class="main-button form-button">
+                    Отправить заявку ↗
+                </button>
+
+                <p class="form-note">
+                    После отправки откроется WhatsApp с текстом заявки.
+                </p>
+                <p id="formMessage" class="form-message" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <a href="index.html" class="logo">REYNE</a>
+    <p>Место, где ты расцветаешь</p>
+    <span>© 2026 REYNE Beauty Salon</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

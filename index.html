@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>REYNE — Место, где ты расцветаешь</title>
+    <meta name="description" content="REYNE — салон красоты. Уход, эстетика и красота в каждой детали.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ШАПКА -->
+    <header class="header">
+        <a href="#home" class="logo">REYNE<span>BEAUTY SALON</span></a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Открыть меню"
+                aria-expanded="false">
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav" id="nav">
+            <a href="#home">Главная</a>
+            <a href="#services">Услуги</a>
+            <a href="#about">О салоне</a>
+            <a href="#advantages">Преимущества</a>
+            <a href="#contacts">Контакты</a>
+            <a href="#booking" class="nav-book">Записаться</a>
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- ГЛАВНЫЙ ЭКРАН -->
+        <section class="hero" id="home">
+
+            <div class="hero-photo"></div>
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <p class="eyebrow">YOUR BEAUTY. YOUR MOMENT.</p>
+
+                <h1>REYNE</h1>
+
+                <div class="hero-line"></div>
+
+                <p class="hero-subtitle">
+                    Место, где ты расцветаешь
+                </p>
+
+                <p class="hero-description">
+                    Пространство красоты, нежности<br>
+                    и любви к себе.
+                </p>
+
+                <a href="#services" class="button button-light">
+                    Открыть мир REYNE <span>↗</span>
+                </a>
+            </div>
+
+            <div class="hero-bottom">
+                <span>BEAUTY IN EVERY DETAIL</span>
+                <a href="#services">ЛИСТАЙ ВНИЗ ↓</a>
+            </div>
+
+            <span class="hero-number">01 / 04</span>
+        </section>
+
+
+        <!-- ВСТУПЛЕНИЕ -->
+        <section class="intro section-padding">
+            <p class="eyebrow">A LITTLE MORE ABOUT YOU</p>
+
+            <h2>
+                Красота начинается<br>
+                <span>с заботы о себе.</span>
+            </h2>
+
+            <p class="intro-text">
+                REYNE — это больше, чем салон красоты.
+                Это время для себя, приятная атмосфера
+                и внимание к каждой детали.
+            </p>
+
+            <div class="flower-symbol">✳</div>
+        </section>
+
+
+        <!-- УСЛУГИ -->
+        <section class="services section-padding" id="services">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DISCOVER YOUR BEAUTY</p>
+                    <h2>Наши услуги<span>.</span></h2>
+                </div>
+
+                <p class="heading-note">
+                    Подчёркиваем твою естественную красоту
+                    с любовью и вниманием.
+                </p>
+            </div>
+
+            <div class="services-grid">
+
+                <article class="service-card service-main">
+                    <div class="service-image salon-image"></div>
+
+                    <div class="service-content">
+                        <span class="service-index">01 / SPACE</span>
+                        <h3>Атмосфера REYNE</h3>
+                        <p>Место, в котором хочется остаться.</p>
+                        <a href="#about" class="text-link">О НАС ↗</a>
+                    </div>
+                </article>
+
+
+                <article class="service-card">
+                    <div class="service-image cosmetology-image"></div>
+
+                    <div class="service-content">
+                        <span class="service-index">02 / SKIN</span>
+                        <h3>Косметология</h3>
+                        <p>Уход за кожей и бережное отношение к ней.</p>
+                        <a href="#booking" class="text-link booking-link">
+                            ЗАПИСАТЬСЯ ↗
+                        </a>
+                    </div>
+                </article>
+
+
+                <article class="service-card">
+                    <div class="service-image brows-image"></div>
+
+                    <div class="service-content">
+                        <span class="service-index">03 / GAZE</span>
+                        <h3>Брови и ресницы</h3>
+                        <p>Выразительный взгляд и гармоничный образ.</p>
+                        <a href="#booking" class="text-link booking-link">
+                            ЗАПИСАТЬСЯ ↗
+                        </a>
+                    </div>
+                </article>
+
+
+                <article class="service-card">
+                    <div class="service-image manicure-image"></div>
+
+                    <div class="service-content">
+                        <span class="service-index">04 / NAILS</span>
+                        <h3>Маникюр и педикюр</h3>
+                        <p>Аккуратность, эстетика и красота в деталях.</p>
+                        <a href="#booking" class="text-link booking-link">
+                            ЗАПИСАТЬСЯ ↗
+                        </a>
+                    </div>
+                </article>
+
+
+                <article class="service-card">
+                    <div class="service-image hair-image"></div>
+
+                    <div class="service-content">
+                        <span class="service-index">05 / HAIR</span>
+                        <h3>Парикмахерские услуги</h3>
+                        <p>Укладки и уход, которые дополняют твой стиль.</p>
+                        <a href="#booking" class="text-link booking-link">
+                            ЗАПИСАТЬСЯ ↗
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+
+            <p class="service-note">
+                * Список услуг можно изменить в соответствии
+                с реальными услугами салона.
+            </p>
+        </section>
+
+
+        <!-- О САЛОНЕ -->
+        <section class="about section-padding" id="about">
+
+            <div class="about-image">
+                <div class="about-image-caption">
+                    <span>THE ART OF SELF-CARE</span>
+                    <span>REYNE BEAUTY</span>
+                </div>
+            </div>
+
+            <div class="about-content">
+                <p class="eyebrow">WELCOME TO REYNE</p>
+
+                <h2>
+                    Твоё время.<br>
+                    Твоя красота.<br>
+                    <span>Твои правила.</span>
+                </h2>
+
+                <p>
+                    Мы верим, что красота не требует перемен
+                    ради чужих ожиданий. Она раскрывается,
+                    когда ты уделяешь время себе.
+                </p>
+
+                <p>
+                    Поэтому в REYNE важна каждая мелочь:
+                    от атмосферы и профессионального ухода
+                    до твоего настроения после процедуры.
+                </p>
+
+                <a href="#booking" class="button button-dark">
+                    Подарить время себе <span>↗</span>
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- ПРЕИМУЩЕСТВА -->
+        <section class="advantages section-padding" id="advantages">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">WHY REYNE</p>
+                    <h2>Забота в каждой детали<span>.</span></h2>
+                </div>
+            </div>
+
+            <div class="advantages-grid">
+
+                <article class="advantage">
+                    <span class="advantage-number">01</span>
+                    <div class="advantage-icon">✳</div>
+                    <h3>Индивидуальный подход</h3>
+                    <p>Внимательно относимся к твоим пожеланиям.</p>
+                </article>
+
+                <article class="advantage">
+                    <span class="advantage-number">02</span>
+                    <div class="advantage-icon">◇</div>
+                    <h3>Профессиональный уход</h3>
+                    <p>Внимание к качеству и каждой детали процедуры.</p>
+                </article>
+
+                <article class="advantage">
+                    <span class="advantage-number">03</span>
+                    <div class="advantage-icon">♡</div>
+                    <h3>Атмосфера уюта</h3>
+                    <p>Пространство, где можно расслабиться и отдохнуть.</p>
+                </article>
+
+                <article class="advantage">
+                    <span class="advantage-number">04</span>
+                    <div class="advantage-icon">☼</div>
+                    <h3>Время для себя</h3>
+                    <p>Небольшая пауза в ритме повседневной жизни.</p>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- ЦИТАТА -->
+        <section class="quote-section">
+            <span class="quote-mark">“</span>
+
+            <p>
+                Не нужно становиться кем-то другим.<br>
+                Позволь себе расцвести.
+            </p>
+
+            <span class="quote-brand">WITH LOVE, REYNE</span>
+        </section>
+
+
+        <!-- ЗАПИСЬ -->
+        <section class="booking section-padding" id="booking">
+
+            <div class="booking-heading">
+                <p class="eyebrow">YOUR MOMENT STARTS HERE</p>
+                <h2>Начни с заботы <span>о себе.</span></h2>
+                <p>Выбери услугу и оставь заявку на запись.</p>
+            </div>
+
+            <form class="booking-form" id="bookingForm">
+
+                <div class="form-row">
+                    <label>
+                        Твоё имя
+                        <input
+                            type="text"
+                            id="clientName"
+                            placeholder="Как к тебе обращаться?"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Номер телефона
+                        <input
+                            type="tel"
+                            id="clientPhone"
+                            placeholder="+7 (___) ___-__-__"
+                            required
+                        >
+                    </label>
+                </div>
+
+                <label>
+                    Выбери услугу
+                    <select id="serviceSelect" required>
+                        <option value="">Выбрать услугу</option>
+                        <option>Косметология</option>
+                        <option>Брови и ресницы</option>
+                        <option>Маникюр и педикюр</option>
+                        <option>Парикмахерские услуги</option>
+                        <option>Пока не определилась</option>
+                    </select>
+                </label>
+
+                <label>
+                    Комментарий <span class="optional">(необязательно)</span>
+                    <textarea
+                        id="clientComment"
+                        rows="3"
+                        placeholder="Пожелания по времени или процедуре"
+                    ></textarea>
+                </label>
+
+                <button type="submit" class="button button-dark form-button">
+                    Оставить заявку <span>↗</span>
+                </button>
+
+                <p class="form-note">
+                    После отправки откроется WhatsApp
+                    с подготовленным сообщением.
+                </p>
+
+            </form>
+        </section>
+
+    </main>
+
+
+    <!-- КОНТАКТЫ И ПОДВАЛ -->
+    <footer class="footer" id="contacts">
+
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="#home" class="logo footer-logo">
+                    REYNE<span>BEAUTY SALON</span>
+                </a>
+
+                <p>Место, где ты расцветаешь.</p>
+            </div>
+
+            <div class="footer-column">
+                <h4>НАВИГАЦИЯ</h4>
+                <a href="#home">Главная</a>
+                <a href="#services">Услуги</a>
+                <a href="#about">О салоне</a>
+                <a href="#booking">Запись</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>КОНТАКТЫ</h4>
+                <p class="contact-city">Добавьте город и адрес салона</p>
+                <p>Ежедневно, по предварительной записи</p>
+                <a href="#booking">Записаться на процедуру ↗</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 REYNE BEAUTY SALON</span>
+            <a href="#home">С НАБОЙ ЛЮБОВЬЮ ♡</a>
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

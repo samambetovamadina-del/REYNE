@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход администратора | REYNE</title>
+</head>
+<body>
+
+    <h1>REYNE</h1>
+    <h2>Вход администратора</h2>
+
+    <form id="loginForm">
+        <input
+            type="email"
+            id="email"
+            placeholder="Email администратора"
+            required
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Пароль"
+            required
+        >
+
+        <button type="submit">Войти</button>
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const formData = new URLSearchParams();
+
+            formData.append(
+                "username",
+                document.getElementById("email").value
+            );
+
+            formData.append(
+                "password",
+                document.getElementById("password").value
+            );
+
+            try {
+                const response = await fetch("/auth/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    document.getElementById("message").textContent =
+                        data.detail || "Ошибка входа";
+                    return;
+                }
+
+                localStorage.setItem("admin_token", data.access_token);
+
+                window.location.href = "/admin-panel";
+
+            } catch (error) {
+                document.getElementById("message").textContent =
+                    "Не удалось подключиться к серверу";
+            }
+        });
+    </script>
+
+</body>
+</html>

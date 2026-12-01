@@ -1,0 +1,37 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="appointment-section">
+    <div class="appointment-container">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Спасибо за запись!</h1>
+
+        <p>
+            Ваша заявка успешно отправлена.
+        </p>
+
+        <p>
+            Мы свяжемся с вами для подтверждения
+            даты и времени посещения REYNE.
+        </p>
+
+        <div class="success-actions">
+
+            <a href="/" class="appointment-button">
+                Вернуться на главную
+            </a>
+
+            <a href="/appointments/form" class="appointment-button">
+                Записаться ещё раз
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

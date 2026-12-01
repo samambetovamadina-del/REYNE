@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Административная панель | REYNE</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-page">
+    <h1>REYNE — Панель администратора</h1>
+
+    <button onclick="logout()">Выйти</button>
+
+    <h2>Статистика</h2>
+
+    <p>Пользователи: <span id="users">0</span></p>
+    <p>Услуги: <span id="services">0</span></p>
+    <p>Всего записей: <span id="appointments">0</span></p>
+    <p>Ожидают подтверждения: <span id="pending">0</span></p>
+    <p>Подтверждены: <span id="confirmed">0</span></p>
+
+    <h2>Управление услугами</h2>
+
+    <h3>Добавить / изменить услугу</h3>
+
+    <input type="hidden" id="serviceId">
+
+    <p>
+        <input type="text" id="serviceName" placeholder="Название услуги">
+    </p>
+
+    <p>
+        <textarea id="serviceDescription" placeholder="Описание услуги"></textarea>
+    </p>
+
+    <p>
+        <input type="number" id="servicePrice" placeholder="Цена">
+    </p>
+
+    <p>
+        <input type="number" id="serviceDuration" placeholder="Длительность (минуты)">
+    </p>
+
+    <button onclick="saveService()">Сохранить услугу</button>
+    <button onclick="clearServiceForm()">Очистить форму</button>
+
+    <h3>Список услуг</h3>
+
+    <button onclick="loadServices()">Обновить список услуг</button>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Описание</th>
+                <th>Цена</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+
+        <tbody id="servicesList"></tbody>
+    </table>
+
+    <h2>Записи клиентов</h2>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Имя клиента</th>
+                <th>Телефон</th>
+                <th>Услуга</th>
+                <th>Дата и время</th>
+                <th>Комментарий</th>
+                <th>Статус</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+
+        <tbody id="appointmentsList"></tbody>
+    </table>
+
+<script>
+
+const token = localStorage.getItem("admin_token");
+
+if (!token) {
+    window.location.href = "/admin-login";
+}
+
+
+// СТАТИСТИКА
+
+async function loadDashboard() {
+
+    const response = await fetch("/admin/dashboard", {
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    });
+
+    if (response.status === 401 || response.status === 403) {
+        logout();
+        return;
+    }
+
+    if (!response.ok) {
+        alert("Не удалось загрузить статистику");
+        return;
+    }
+
+    const data = await response.json();
+
+    document.getElementById("users").textContent = data.users_count;
+    document.getElementById("services").textContent = data.services_count;
+    document.getElementById("appointments").textContent = data.appointments_count;
+    document.getElementById("pending").textContent = data.pending_appointments;
+    document.getElementById("confirmed").textContent = data.confirmed_appointments;
+}
+
+
+// ЗАГРУЗКА УСЛУГ
+
+async function loadServices() {
+
+    const response = await fetch("/services/", {
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    });
+
+    if (response.status === 401 || response.status === 403) {
+        logout();
+        return;
+    }
+
+    if (!response.ok) {
+        alert("Не удалось загрузить услуги");
+        return;
+    }
+
+    const services = await response.json();
+
+    const tbody = document.getElementById("servicesList");
+    tbody.innerHTML = "";
+
+    services.forEach(service => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            service.id,
+            service.name,
+            service.description || "—",
+            service.price + " ₸"
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        const actions = document.createElement("td");
+
+        const editButton = document.createElement("button");
+        editButton.textContent = "Изменить";
+        editButton.onclick = () => editService(service);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Удалить";
+        deleteButton.onclick = () => deleteService(service.id);
+
+        actions.appendChild(editButton);
+        actions.appendChild(deleteButton);
+
+        row.appendChild(actions);
+        tbody.appendChild(row);
+
+    });
+}
+
+
+// ОЧИСТКА ФОРМЫ
+
+function clearServiceForm() {
+
+    document.getElementById("serviceId").value = "";
+    document.getElementById("serviceName").value = "";
+    document.getElementById("serviceDescription").value = "";
+    document.getElementById("servicePrice").value = "";
+    document.getElementById("serviceDuration").value = "";
+
+}
+
+
+
+// ДОБАВЛЕНИЕ И РЕДАКТИРОВАНИЕ УСЛУГИ
+
+async function saveService() {
+
+    const serviceId = document.getElementById("serviceId").value;
+
+    const name = document.getElementById("serviceName").value.trim();
+    const description = document.getElementById("serviceDescription").value.trim();
+    const price = Number(document.getElementById("servicePrice").value);
+    const duration = Number(document.getElementById("serviceDuration").value);
+
+    if (!name || !price || !duration) {
+        alert("Заполните название, цену и длительность услуги");
+        return;
+    }
+
+    if (price <= 0 || duration <= 0) {
+        alert("Цена и длительность должны быть больше нуля");
+        return;
+    }
+
+    const serviceData = {
+        name: name,
+        description: description || null,
+        price: price,
+        duration: duration
+    };
+
+    const url = serviceId
+        ? `/services/${serviceId}`
+        : "/services/";
+
+    const method = serviceId ? "PUT" : "POST";
+
+    const response = await fetch(url, {
+        method: method,
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify(serviceData)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        alert(data.detail || "Не удалось сохранить услугу");
+        return;
+    }
+
+    alert(serviceId ? "Услуга изменена!" : "Услуга добавлена!");
+
+    clearServiceForm();
+    loadServices();
+    loadDashboard();
+
+}
+
+
+
+// РЕДАКТИРОВАНИЕ УСЛУГИ
+
+function editService(service) {
+
+    document.getElementById("serviceId").value = service.id;
+    document.getElementById("serviceName").value = service.name;
+    document.getElementById("serviceDescription").value = service.description || "";
+    document.getElementById("servicePrice").value = service.price;
+    document.getElementById("serviceDuration").value = service.duration;
+    document.getElementById("serviceImage").value = service.image || "";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// УДАЛЕНИЕ УСЛУГИ
+
+async function deleteService(serviceId) {
+
+    if (!confirm("Вы действительно хотите удалить эту услугу?")) {
+        return;
+    }
+
+    const response = await fetch(`/services/${serviceId}`, {
+        method: "DELETE",
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        alert(data.detail || "Ошибка удаления услуги");
+        return;
+    }
+
+    alert("Услуга удалена!");
+
+    loadServices();
+    loadDashboard();
+
+}
+
+
+// ЗАГРУЗКА ЗАПИСЕЙ
+
+async function loadAppointments() {
+
+    const response = await fetch("/admin/appointments", {
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    });
+
+    if (response.status === 401 || response.status === 403) {
+        logout();
+        return;
+    }
+
+    if (!response.ok) {
+        alert("Не удалось загрузить записи");
+        return;
+    }
+
+    const appointments = await response.json();
+
+    const tbody = document.getElementById("appointmentsList");
+    tbody.innerHTML = "";
+
+    appointments.forEach(item => {
+
+        const row = document.createElement("tr");
+
+        const serviceName = item.service_name || "Услуга №" + item.service_id;
+
+        row.innerHTML = `
+            <td>${item.id}</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        `;
+
+        const cells = row.querySelectorAll("td");
+
+        cells[0].textContent = item.id;
+        cells[1].textContent = item.client_name;
+        cells[2].textContent = item.phone;
+        cells[3].textContent = serviceName;
+        cells[4].textContent = item.appointment_date;
+        cells[5].textContent = item.comment || "—";
+        cells[6].textContent = item.status;
+
+        const actions = cells[7];
+
+        const confirmButton = document.createElement("button");
+        confirmButton.textContent = "Подтвердить";
+        confirmButton.onclick = () => updateStatus(item.id, "confirmed");
+
+        const cancelButton = document.createElement("button");
+        cancelButton.textContent = "Отменить";
+        cancelButton.onclick = () => updateStatus(item.id, "cancelled");
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Удалить";
+        deleteButton.onclick = () => deleteAppointment(item.id);
+
+        actions.appendChild(confirmButton);
+        actions.appendChild(cancelButton);
+        actions.appendChild(deleteButton);
+
+        tbody.appendChild(row);
+
+    });
+
+}
+
+
+// ИЗМЕНЕНИЕ СТАТУСА ЗАПИСИ
+
+async function updateStatus(appointmentId, newStatus) {
+
+    const response = await fetch(`/admin/appointments/${appointmentId}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+            status: newStatus
+        })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        alert(data.detail || "Не удалось изменить статус");
+        return;
+    }
+
+    alert("Статус записи успешно изменён!");
+
+    loadAppointments();
+    loadDashboard();
+
+}
+
+
+// УДАЛЕНИЕ ЗАПИСИ
+
+async function deleteAppointment(appointmentId) {
+
+    if (!confirm("Вы действительно хотите удалить эту запись?")) {
+        return;
+    }
+
+    const response = await fetch(`/admin/appointments/${appointmentId}`, {
+        method: "DELETE",
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        alert(data.detail || "Ошибка удаления");
+        return;
+    }
+
+    alert("Запись удалена!");
+
+    loadAppointments();
+    loadDashboard();
+
+}
+
+
+// ВЫХОД АДМИНИСТРАТОРА
+
+function logout() {
+
+    localStorage.removeItem("admin_token");
+    window.location.href = "/admin-login";
+
+}
+
+
+// ПЕРВОНАЧАЛЬНАЯ ЗАГРУЗКА
+
+loadDashboard();
+loadServices();
+loadAppointments();
+
+</script>
+
+</body>
+</html>
